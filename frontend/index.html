@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Académico - Gestión Completa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="bg-light">
+
+        <!-- PANTALLA INICIAL DE LOGIN -->
+    <section id="vistaLogin" class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5" style="max-width: 430px; width: 100%;">
+            <div class="mb-4">
+                <div class="text-primary small fw-bold text-uppercase mb-3">Programación III · Proyecto de curso</div>
+                <h2 class="fw-bold mb-2">Sistema Académico</h2>
+                <p class="text-muted mb-0">Inicia sesión para ver el panel general.</p>
+            </div>
+
+            <form id="formLogin" novalidate>
+                <div class="mb-3">
+                    <label for="loginUsuario" class="form-label small fw-bold text-muted">Usuario</label>
+                    <input type="text" id="loginUsuario" class="form-control" value="admin" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label small fw-bold text-muted">Contraseña</label>
+                    <input type="password" id="loginPassword" class="form-control" value="admin123" required>
+                </div>
+
+                <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <div class="small text-muted text-center mt-4">
+                <div class="mb-2">Usuarios de prueba:</div>
+                <button type="button" class="btn btn-sm btn-light border me-1" onclick="seleccionarPerfil('admin')">admin / admin123</button>
+                <button type="button" class="btn btn-sm btn-light border" onclick="seleccionarPerfil('docente')">docente / docente123</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appPrincipal" class="d-none">
+
+        <nav class="sidebar d-flex flex-column justify-content-between p-3 text-white">
+            <div>
+                <div class="d-flex align-items-center mb-4 px-2">
+                    <i class="bi bi-mortarboard-fill fs-3 me-2 text-primary"></i>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-white">Sistema Académico</h5>
+                        <small class="text-white-50" style="font-size:0.75rem;">Gestión Completa</small>
+                    </div>
+                </div>
+
+                <ul class="nav nav-pills flex-column gap-1" id="menuModulos">
+                    <li class="nav-item"><a href="#" class="nav-link text-white active" data-modulo="inicio"><i class="bi bi-house-door me-2"></i>Inicio</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="estudiantes"><i class="bi bi-people me-2"></i>Estudiantes</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="carreras"><i class="bi bi-mortarboard me-2"></i>Carreras</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="docentes"><i class="bi bi-person-badge me-2"></i>Docentes</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="asignaturas"><i class="bi bi-journal-bookmark me-2"></i>Asignaturas</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="periodos"><i class="bi bi-calendar3 me-2"></i>Períodos</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="aulas"><i class="bi bi-door-open me-2"></i>Aulas</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="secciones"><i class="bi bi-grid me-2"></i>Secciones</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="matriculas"><i class="bi bi-journal-check me-2"></i>Matrículas</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="calificaciones"><i class="bi bi-clipboard-check me-2"></i>Calificaciones</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link text-white" data-modulo="reportes"><i class="bi bi-bar-chart-line me-2"></i>Reportes</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer-card p-3 text-center rounded-3 mt-4">
+                <i class="bi bi-book fs-2 text-info mb-1 d-block"></i>
+                <p class="small text-white-50 mb-0 fst-italic">"Educación de excelencia"</p>
+            </div>
+        </nav>
+
+        <div class="main-wrapper">
+            <header class="top-navbar d-flex justify-content-between align-items-center px-4 py-3 bg-white shadow-sm mb-4">
+                <div>
+                    <h5 class="fw-bold mb-0 text-dark" id="saludoUsuario">Hola, administrador del sistema 👨‍💻</h5>
+                    <small class="text-muted" id="estadoApi">Conectando con la API...</small>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary px-3 py-2 rounded-pill" id="badgeRol">
+                        <i class="bi bi-shield-check me-1"></i>Rol: ADMIN
+                    </span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btnCerrarSesion" title="Cerrar sesión">
+                        <i class="bi bi-box-arrow-right me-1"></i>Salir
+                    </button>
+                </div>
+            </header>
+
+            <main class="px-4 pb-5">
+
+                <section id="vistaInicio">
+                    <div class="mb-4">
+                        <h3 class="fw-bold">Panel principal</h3>
+                        <p class="text-muted mb-0">Resumen general del sistema académico.</p>
+                    </div>
+
+                    <div class="row g-3" id="tarjetasResumen">
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm rounded-4 p-4">
+                                Cargando información...
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vistaModulo" class="d-none">
+                    <div class="row g-2 mb-4 align-items-center">
+                        <div class="col-12 col-md">
+                            <input type="search" id="buscar" class="form-control" placeholder="Buscar registros..." maxlength="100">
+                        </div>
+
+                        <div class="col-6 col-md-3 col-lg-2" id="contenedorFiltro"></div>
+
+                        <div class="col-6 col-md-auto">
+                            <button id="btnNuevo" class="btn btn-primary w-100">
+                                <i class="bi bi-plus-lg me-1"></i>
+                                <span id="textoNuevo">Nuevo registro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card tabla-card rounded-4 bg-white p-4 border-0 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="mb-0 fw-bold fs-5">
+                                <i class="bi bi-list-ul me-2 text-primary"></i>
+                                <span id="tituloTabla">Registros</span>
+                            </h4>
+
+                            <button class="btn btn-outline-secondary btn-sm" id="btnActualizar">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-muted small" id="encabezadoTabla"></thead>
+                                <tbody id="tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="card-footer bg-white small text-muted mt-3 border-0 px-0" id="resumen"></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalRegistro" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <form class="modal-content rounded-4 border-0 shadow" id="formRegistro" novalidate>
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="tituloModal">Nuevo registro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="alert alert-danger d-none" id="errorForm"></div>
+                    <div class="row g-3" id="camposFormulario"></div>
+                </div>
+
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary px-4" id="btnGuardar">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Confirmar acción</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4" id="textoEliminar">
+                    ¿Deseas continuar?
+                </div>
+
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger px-4" id="btnConfirmarEliminar">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="avisos"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
